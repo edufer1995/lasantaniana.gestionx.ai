@@ -1,0 +1,20 @@
+{
+  "apps": [
+    {
+      "name": "loteamientos",
+      "script": "server.js",
+      "watch": false,
+      "exec_mode": "fork",
+      "log_date_format": "YYYY-MM-DD HH:mm:ss",
+      "log_file": "/var/log/pm2/api/loteamientos/app.log",
+      "out_file": "/var/log/pm2/api/loteamientos/out.log",
+      "error_file": "/var/log/pm2/api/loteamientos/error.log",
+      "merge_logs": true,
+      "log_type": "raw",
+      "namespace": "loteamientos",
+      "env": {
+        "TMPDIR": "/var/www/loteamientos.jbinmobiliaria.com.py/uploads/tmp"
+      }
+    }
+  ]
+}

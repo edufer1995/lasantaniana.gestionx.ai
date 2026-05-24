@@ -1,0 +1,50 @@
+{{-- ── Pantalla 5: Resumen y pago ───────────────────────────── --}}
+<section class="bus-screen" id="screen-5">
+	<div class="bus-screen__body">
+
+		<h2 class="bus-screen__title">Resumen de tu viaje</h2>
+
+		{{-- Info del viaje --}}
+		<div class="bus-summary-card" id="summaryTrip">
+			<div class="bus-summary-card__title">Viaje</div>
+			<div class="bus-summary-row">
+				<span class="bus-summary-row__label">Ruta</span>
+				<span class="bus-summary-row__value" id="summaryRuta">—</span>
+			</div>
+			<div class="bus-summary-row">
+				<span class="bus-summary-row__label">Fecha</span>
+				<span class="bus-summary-row__value" id="summaryFecha">—</span>
+			</div>
+			<div class="bus-summary-row">
+				<span class="bus-summary-row__label">Servicio</span>
+				<span class="bus-summary-row__value" id="summaryServicio">—</span>
+			</div>
+			<div class="bus-summary-row">
+				<span class="bus-summary-row__label">Horario</span>
+				<span class="bus-summary-row__value" id="summaryHorario">—</span>
+			</div>
+			<div class="bus-summary-row">
+				<span class="bus-summary-row__label">Asientos</span>
+				<span class="bus-summary-row__value" id="summaryAsientos">—</span>
+			</div>
+		</div>
+
+		{{-- Pasajeros --}}
+		<div class="bus-summary-card" id="summaryPassengers">
+			<div class="bus-summary-card__title">Pasajeros</div>
+			<div id="summaryPassengersList"></div>
+		</div>
+
+		{{-- Precio desglosado --}}
+		<div class="bus-summary-card bus-summary-card--total" id="summaryPrice">
+			<div class="bus-summary-card__title">Total a pagar</div>
+			<div id="summaryPriceRows"></div>
+			<div class="bus-divider"></div>
+			<div class="bus-summary-total">
+				<span>Total</span>
+				<span id="summaryTotal">Gs. 0</span>
+			</div>
+		</div>
+
+	</div>
+</section>

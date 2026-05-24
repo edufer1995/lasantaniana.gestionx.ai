@@ -1,0 +1,68 @@
+{{-- ── Pantalla 6: Pago VPOS (simulado) ───────────────────── --}}
+<section class="bus-screen" id="screen-6">
+	<div class="bus-screen__body">
+
+		<h2 class="bus-screen__title">Pago con tarjeta</h2>
+
+		<div class="bus-summary-card bus-vpos-card">
+			<div class="bus-summary-card__title">VPOS Bancard</div>
+
+			<div class="bus-field">
+				<label class="bus-label" for="inputSavedCard">Tarjeta</label>
+				<select class="bus-select" id="inputSavedCard" onchange="busVposSavedCardChange()">
+					<option value="new">Usar una tarjeta nueva</option>
+					<option value="visa-1111">Visa terminada en 1111</option>
+					<option value="master-2222">Mastercard terminada en 2222</option>
+				</select>
+			</div>
+
+			<div class="bus-form-row">
+				<div class="bus-field">
+					<label class="bus-label" for="inputCardType">Tipo</label>
+					<select class="bus-select" id="inputCardType" onchange="busCheckStep6Valid()">
+						<option value="credito">Credito</option>
+						<option value="debito">Debito</option>
+					</select>
+				</div>
+				<div class="bus-field">
+					<label class="bus-label" for="inputInstallments">Cuotas</label>
+					<select class="bus-select" id="inputInstallments" onchange="busCheckStep6Valid()">
+						<option value="1">1 cuota</option>
+						<option value="2">2 cuotas</option>
+						<option value="3">3 cuotas</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="bus-field" id="fieldCardHolder">
+				<label class="bus-label" for="inputCardHolder">Titular <span class="bus-required">*</span></label>
+				<input class="bus-input" id="inputCardHolder" type="text" placeholder="Nombre como figura en la tarjeta" oninput="busCheckStep6Valid()" />
+			</div>
+
+			<div class="bus-field" id="fieldCardNumber">
+				<label class="bus-label" for="inputCardNumber">Numero de tarjeta <span class="bus-required">*</span></label>
+				<input class="bus-input" id="inputCardNumber" type="text" maxlength="19" placeholder="0000 0000 0000 0000" oninput="busCardNumberInput(this)" />
+			</div>
+
+			<div class="bus-form-row">
+				<div class="bus-field" id="fieldCardExpiry">
+					<label class="bus-label" for="inputCardExpiry">Vencimiento <span class="bus-required">*</span></label>
+					<input class="bus-input" id="inputCardExpiry" type="text" maxlength="5" placeholder="MM/AA" oninput="busCardExpiryInput(this)" />
+				</div>
+				<div class="bus-field">
+					<label class="bus-label" for="inputCardCvv">CVV <span class="bus-required">*</span></label>
+					<input class="bus-input" id="inputCardCvv" type="password" maxlength="4" placeholder="***" oninput="busCheckStep6Valid()" />
+				</div>
+			</div>
+
+			<div class="bus-vpos-total">
+				<span>Total a debitar</span>
+				<strong id="step6Total">Gs. 0</strong>
+			</div>
+
+			<p class="bus-hint">Este formulario es una simulacion de VPOS para cerrar el flujo dentro del WebView.</p>
+
+		</div>
+
+	</div>
+</section>

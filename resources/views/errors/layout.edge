@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <title> Error </title>
+
+    {{-- STYLES --}}
+    <link rel="stylesheet" href="/css/plugins/bootstrap.min.css" />
+
+</head>
+
+<body style="overflow-x: hidden;">
+    {{-- ERRORS --}}
+    @!section('errors/400')
+    @!section('errors/401')
+    @!section('errors/403')
+    @!section('errors/404')
+    @!section('errors/500')
+    @!section('errors/503')
+    @!section('errors/504')
+
+
+</body>
+
+</html>

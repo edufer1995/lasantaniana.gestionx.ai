@@ -1,0 +1,21 @@
+{
+  "extends": "adonis-preset-ts/tsconfig.json",
+  "include": ["**/*", "app/Controllers/Http/sv-messages/.ts"],
+  "exclude": ["node_modules", "build"],
+  "compilerOptions": {
+    "outDir": "build",
+    "rootDir": "./",
+    "sourceMap": true,
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "Utils/*": ["./utils/*"],
+      "App/*": ["./app/*"],
+      "Config/*": ["./config/*"],
+      "Contracts/*": ["./contracts/*"],
+      "Database/*": ["./database/*"]
+    },
+    "types": ["@adonisjs/core", "@adonisjs/repl", "@adonisjs/session", "@adonisjs/view", "@adonisjs/shield", "@japa/preset-adonis/build/adonis-typings", "@adonisjs/auth", "@adonisjs/lucid", "@adonisjs/mail"],
+    "resolveJsonModule": true,
+    "esModuleInterop": true
+  }
+}

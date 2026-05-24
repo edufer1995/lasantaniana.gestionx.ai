@@ -1,0 +1,108 @@
+{{-- ── Pantalla 1: Búsqueda de viaje ───────────────────────── --}}
+<section class="bus-screen active" id="screen-1">
+	<div class="bus-screen__body">
+
+		{{-- Saludo personalizado --}}
+		<div class="bus-greeting" id="busGreeting">
+			<h1 id="greetingText">Hola, ¿a dónde querés viajar?</h1>
+			<p id="greetingSubtext">Comprá tu pasaje con La Santaniana.</p>
+		</div>
+
+		{{-- Origen --}}
+		<div class="bus-field">
+			<label class="bus-label">Origen <span class="bus-required">*</span></label>
+			<div class="bus-select-search" id="ssOrigen">
+				<div class="bus-select-search__trigger" onclick="busSSOpen('origen')">
+					<span class="bus-select-search__value" id="ssOrigenValue">¿Desde dónde salís?</span>
+					<span class="bus-select-search__arrow">▾</span>
+				</div>
+				<div class="bus-select-search__panel bus-hidden" id="ssOrigenPanel">
+					<div class="bus-select-search__search-wrap">
+						<input
+							class="bus-select-search__input"
+							id="ssOrigenInput"
+							type="text"
+							placeholder="Buscar ciudad..."
+							autocomplete="off"
+							oninput="busSSFilter('origen', this.value)"
+						/>
+					</div>
+					<ul class="bus-select-search__list" id="ssOrigenList"></ul>
+				</div>
+			</div>
+			<span class="bus-field-error" id="errorOrigen">Seleccioná el origen.</span>
+		</div>
+
+		{{-- Destino --}}
+		<div class="bus-field">
+			<label class="bus-label">Destino <span class="bus-required">*</span></label>
+			<div class="bus-select-search bus-select-search--disabled" id="ssDestino">
+				<div class="bus-select-search__trigger" onclick="busSSOpen('destino')">
+					<span class="bus-select-search__value" id="ssDestinoValue">¿A dónde vas?</span>
+					<span class="bus-select-search__arrow">▾</span>
+				</div>
+				<div class="bus-select-search__panel bus-hidden" id="ssDestinoPanel">
+					<div class="bus-select-search__search-wrap">
+						<input
+							class="bus-select-search__input"
+							id="ssDestinoInput"
+							type="text"
+							placeholder="Buscar ciudad..."
+							autocomplete="off"
+							oninput="busSSFilter('destino', this.value)"
+						/>
+					</div>
+					<ul class="bus-select-search__list" id="ssDestinoList"></ul>
+				</div>
+			</div>
+			<span class="bus-field-error" id="errorDestino">Seleccioná el destino.</span>
+		</div>
+
+		{{-- Fecha de salida --}}
+		<div class="bus-field">
+			<label class="bus-label" for="inputFechaSalida">Fecha de salida <span class="bus-required">*</span></label>
+			<input
+				class="bus-input"
+				id="inputFechaSalida"
+				type="date"
+				onchange="busFechaChange()"
+			/>
+			<span class="bus-field-error" id="errorFecha">Seleccioná una fecha válida.</span>
+		</div>
+
+		{{-- Toggle Ida y vuelta --}}
+		<div class="bus-field bus-field--row">
+			<label class="bus-label" for="toggleIdaVuelta">¿Ida y vuelta?</label>
+			<label class="bus-toggle">
+				<input type="checkbox" id="toggleIdaVuelta" onchange="busToggleIdaVuelta()" />
+				<span class="bus-toggle__slider"></span>
+			</label>
+		</div>
+
+		{{-- Fecha de regreso (oculta por defecto) --}}
+		<div class="bus-field bus-hidden" id="fieldFechaRegreso">
+			<label class="bus-label" for="inputFechaRegreso">Fecha de regreso <span class="bus-required">*</span></label>
+			<input
+				class="bus-input"
+				id="inputFechaRegreso"
+				type="date"
+				onchange="busCheckStep1Valid()"
+			/>
+			<span class="bus-field-error" id="errorFechaRegreso">La fecha de regreso debe ser posterior a la de salida.</span>
+		</div>
+
+		{{-- Cantidad de pasajeros --}}
+		<div class="bus-field bus-field--passengers">
+			<label class="bus-label">Pasajeros</label>
+			<div class="bus-counter">
+				<button class="bus-counter__btn" onclick="busPasajerosChange(-1)" id="btnPasajerosMinus">−</button>
+				<span class="bus-counter__val" id="counterPasajeros">1</span>
+				<button class="bus-counter__btn" onclick="busPasajerosChange(1)" id="btnPasajerosPlus">+</button>
+			</div>
+		</div>
+
+	</div>
+</section>
+
+{{-- Overlay para cerrar el panel al tocar fuera --}}
+<div class="bus-ss-overlay bus-hidden" id="ssOverlay" onclick="busSSCloseAll()"></div>

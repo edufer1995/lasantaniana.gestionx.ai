@@ -1,0 +1,26 @@
+@layout('errors/layout')
+
+{{-- Nombre de la sección --}}
+@section('errors/500')
+
+<div id="layoutError">
+    <div id="layoutError_content">
+        <main>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="text-center mt-4">
+                            <img class="img-fluid p-4" src="/img/plugins/500.svg" />
+                            <p class="lead">
+                                El servidor encontró un error interno o una configuración incorrecta y no pudo completar
+                                su solicitud.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+@endsection

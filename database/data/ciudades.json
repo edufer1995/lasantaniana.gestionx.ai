@@ -1,0 +1,17 @@
+[
+  { "id": 1,  "nombre": "Asunción",              "terminal": "Terminal de Ómnibus de Asunción" },
+  { "id": 2,  "nombre": "Ciudad del Este",        "terminal": "Terminal de Ciudad del Este" },
+  { "id": 3,  "nombre": "Encarnación",            "terminal": "Terminal de Encarnación" },
+  { "id": 4,  "nombre": "Coronel Oviedo",         "terminal": "Terminal de Coronel Oviedo" },
+  { "id": 5,  "nombre": "Villarrica",             "terminal": "Terminal de Villarrica" },
+  { "id": 6,  "nombre": "Concepción",             "terminal": "Terminal de Concepción" },
+  { "id": 7,  "nombre": "Pedro Juan Caballero",   "terminal": "Terminal de Pedro Juan Caballero" },
+  { "id": 8,  "nombre": "Pilar",                  "terminal": "Terminal de Pilar" },
+  { "id": 9,  "nombre": "San Juan Bautista",      "terminal": "Terminal de San Juan Bautista" },
+  { "id": 10, "nombre": "Caaguazú",               "terminal": "Terminal de Caaguazú" },
+  { "id": 11, "nombre": "Ayolas",                 "terminal": "Terminal de Ayolas" },
+  { "id": 12, "nombre": "Salto del Guairá",       "terminal": "Terminal de Salto del Guairá" },
+  { "id": 13, "nombre": "Filadelfia",             "terminal": "Terminal de Filadelfia" },
+  { "id": 14, "nombre": "Mariscal Estigarribia",  "terminal": "Terminal de Mariscal Estigarribia" },
+  { "id": 15, "nombre": "Paraguarí",              "terminal": "Terminal de Paraguarí" }
+]

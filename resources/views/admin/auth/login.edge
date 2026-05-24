@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>{{ appName }} | Admin</title>
+  <link rel="stylesheet" href="/css/admin/auth/login.css" />
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="admin-panel">
+      <div class="admin-brand">
+        <span class="admin-badge">Admin</span>
+        <h1>{{ appName }}</h1>
+        <p>Modulo demo de administracion. Solo vistas para navegación y estructura.</p>
+      </div>
+
+      <div class="admin-grid">
+        <div class="admin-card admin-form" id="adminLoginForm">
+          <h2>Login demo</h2>
+          <p>Esta pantalla es visual. No realiza autenticación real.</p>
+
+          <div class="admin-actions">
+            <a href="/admin/menu" class="btn btn-primary">Ir a menú demo</a>
+            <a href="/visitante" class="btn btn-ghost">Ir a visitante demo</a>
+          </div>
+
+          <div class="admin-status" id="adminStatus">Sin backend de admin, solo navegación demo.</div>
+        </div>
+
+        <aside class="admin-card admin-api">
+          <h2>Vistas</h2>
+          <div class="api-item"><code>GET</code> <span>/admin/login</span></div>
+          <div class="api-item"><code>GET</code> <span>/admin/menu</span></div>
+
+          <div class="admin-note">
+            La operación principal está en WhatsApp Flow API, no en admin ni visitante.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

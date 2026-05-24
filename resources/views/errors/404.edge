@@ -1,0 +1,25 @@
+@layout('errors/layout')
+
+{{-- Nombre de la sección --}}
+@section('errors/404')
+
+<div id="layoutError">
+    <div id="layoutError_content">
+        <main>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="text-center mt-4">
+                            <img class="img-fluid p-4" src="/img/plugins/404.svg" />
+                            <p class="lead">
+                                El servidor no encontró la página o la página no está disponible.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+@endsection
