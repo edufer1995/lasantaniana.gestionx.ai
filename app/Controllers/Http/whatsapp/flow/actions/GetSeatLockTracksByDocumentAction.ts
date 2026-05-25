@@ -3,18 +3,18 @@ import Database from '@ioc:Adonis/Lucid/Database'
 
 export default class GetSeatLockTracksByDocumentAction {
   public static async execute({ request, response }: HttpContextContract) {
-    const usuarioDocumento = this.normalizeQueryString(request.input('usuario_documento'))
+    const pasajeroDocumento = this.normalizeQueryString(request.input('pasajero_documento'))
 
-    if (!usuarioDocumento) {
+    if (!pasajeroDocumento) {
       return response.status(400).json({
         success: false,
-        error: 'usuario_documento es requerido',
+        error: 'pasajero_documento es requerido',
       })
     }
 
     const rows = await Database.from('whatsapp_seat_lock_tracks as track')
-      .leftJoin('whatsapp_users as user', 'user.document_number', 'track.document_number')
-      .where('track.document_number', usuarioDocumento)
+      .leftJoin('whatsapp_passengers as passenger', 'passenger.document_number', 'track.document_number')
+      .where('track.document_number', pasajeroDocumento)
       .select(
         'track.id',
         'track.source',
@@ -28,14 +28,16 @@ export default class GetSeatLockTracksByDocumentAction {
         'track.nro_conexion',
         'track.blocked',
         'track.status',
+        'track.reserva_estado',
+        'track.pago_estado',
         'track.error_message',
         'track.created_at',
         'track.updated_at',
-        'user.first_name as user_first_name',
-        'user.last_name as user_last_name',
-        'user.full_name as user_full_name',
-        'user.email as user_email',
-        'user.birth_date as user_birth_date'
+        'passenger.first_name as passenger_first_name',
+        'passenger.last_name as passenger_last_name',
+        'passenger.full_name as passenger_full_name',
+        'passenger.email as passenger_email',
+        'passenger.birth_date as passenger_birth_date'
       )
       .orderBy('track.id', 'desc')
 

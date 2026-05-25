@@ -7,7 +7,7 @@
       },
       "commandPath": "./commands/SeedWhatsappTestData",
       "commandName": "seed:whatsapp:test",
-      "description": "Limpia tablas de whatsapp flow y carga datos de prueba",
+      "description": "Limpia tablas de whatsapp flow y carga datos de prueba con estados mixtos",
       "args": [],
       "aliases": [],
       "flags": [
@@ -19,6 +19,15 @@
           "default": 10
         }
       ]
+    },
+    "temp:query": {
+      "settings": {},
+      "commandPath": "./commands/TempQuery",
+      "commandName": "temp:query",
+      "description": "Run a temporary database query",
+      "args": [],
+      "aliases": [],
+      "flags": []
     },
     "dump:rcfile": {
       "settings": {},

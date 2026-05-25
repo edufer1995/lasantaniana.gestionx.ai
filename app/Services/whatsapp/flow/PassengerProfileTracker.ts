@@ -7,7 +7,7 @@ type UpsertOptions = {
   fallbackPhoneNumber?: string | null
 }
 
-export default class UserProfileTracker {
+export default class PassengerProfileTracker {
   public static async upsertFromPayload(payload: any, options: UpsertOptions = {}) {
     try {
       const source = this.normalizeString(options.source) || 'jelou'
@@ -18,7 +18,6 @@ export default class UserProfileTracker {
           payload?.ci,
           payload?.cedula,
           payload?.document_number,
-          payload?.usuario_documento,
           payload?.logs?.nro_documento,
           payload?.logs?.documento,
           payload?.logs?.ci,
@@ -63,12 +62,12 @@ export default class UserProfileTracker {
       const birthDate = this.normalizeDate(this.pickString(payload?.fecha_nacimiento, this.getPassengerValue(payload, 'fecha_nacimiento')))
       const metaPayload = this.safeJsonStringify(payload)
 
-      const existing = await Database.from('whatsapp_users').where('document_number', documentNumber).first()
+      const existing = await Database.from('whatsapp_passengers').where('document_number', documentNumber).first()
 
       const now = new Date()
 
       if (!existing) {
-        await Database.table('whatsapp_users').insert({
+        await Database.table('whatsapp_passengers').insert({
           source,
           document_number: documentNumber,
           phone_number: phoneNumber,
@@ -96,9 +95,9 @@ export default class UserProfileTracker {
       if (birthDate) updates.birth_date = birthDate
       if (metaPayload) updates.meta_payload = metaPayload
 
-      await Database.from('whatsapp_users').where('document_number', documentNumber).update(updates)
+      await Database.from('whatsapp_passengers').where('document_number', documentNumber).update(updates)
     } catch (error) {
-      Logger.warn('No se pudo upsert usuario en whatsapp_users: %O', error)
+      Logger.warn('No se pudo upsert pasajero en whatsapp_passengers: %O', error)
     }
   }
 

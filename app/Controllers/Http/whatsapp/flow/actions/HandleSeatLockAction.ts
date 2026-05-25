@@ -3,7 +3,7 @@ import Logger from '@ioc:Adonis/Core/Logger'
 import Database from '@ioc:Adonis/Lucid/Database'
 import DeltaWS from 'App/Services/delta/DeltaWS'
 import InteractionTracker from 'App/Services/whatsapp/flow/InteractionTracker'
-import UserProfileTracker from 'App/Services/whatsapp/flow/UserProfileTracker'
+import PassengerProfileTracker from 'App/Services/whatsapp/flow/PassengerProfileTracker'
 
 type SeatLockInput = {
   flow_token?: string
@@ -69,7 +69,7 @@ export default class HandleSeatLockAction {
         payload?.logs?.ci
       )
 
-      await UserProfileTracker.upsertFromPayload(payload, {
+      await PassengerProfileTracker.upsertFromPayload(payload, {
         source: 'jelou',
         fallbackDocumentNumber: documentNumber,
         fallbackPhoneNumber: phoneNumber,
@@ -82,6 +82,7 @@ export default class HandleSeatLockAction {
         []
 
       const asientosElegidos = this.normalizeSeats(asientosRaw)
+      const montoViaje = this.resolveTripAmount(input, payload)
 
       await InteractionTracker.trackEvent({
         source: 'whatsapp_flow',
@@ -106,6 +107,8 @@ export default class HandleSeatLockAction {
         flow_token: flowToken,
         phone_number: phoneNumber,
         document_number: documentNumber,
+        reserva_estado: 'reservado',
+        pago_estado: 'pendiente',
         origen_pais: input.origen_pais,
         origen_region: input.origen_region,
         origen_parada_id: origenParadaId,
@@ -113,6 +116,7 @@ export default class HandleSeatLockAction {
         destino_region: input.destino_region,
         destino_parada_id: destinoParadaId,
         fecha_viaje: input.fecha_viaje,
+        monto_viaje: montoViaje,
         servicio_id: servicioId,
         asientos_json: JSON.stringify(asientosElegidos),
         request_payload: JSON.stringify(payload),
@@ -124,6 +128,8 @@ export default class HandleSeatLockAction {
         await this.updateTrackingRecord(trackingId, {
           blocked: false,
           status: 'invalid_payload',
+          reserva_estado: 'cancelado',
+          pago_estado: 'fallido',
           error_message: 'Payload incompleto para bloquear butacas',
         })
 
@@ -173,6 +179,8 @@ export default class HandleSeatLockAction {
       await this.updateTrackingRecord(trackingId, {
         blocked,
         status: blocked ? 'blocked' : 'not_blocked',
+        reserva_estado: blocked ? 'reservado' : 'cancelado',
+        pago_estado: blocked ? 'pendiente' : 'fallido',
         response_payload: JSON.stringify({ blocked }),
       })
 
@@ -213,6 +221,8 @@ export default class HandleSeatLockAction {
       await this.updateTrackingRecord(trackingId, {
         status: 'error',
         blocked: false,
+        reserva_estado: 'cancelado',
+        pago_estado: 'fallido',
         error_message: errorMessage,
       })
 
@@ -351,6 +361,8 @@ export default class HandleSeatLockAction {
       'destino_parada_id',
       'servicio_id',
       'nro_conexion',
+      'fecha_viaje_fecha',
+      'fecha_viaje_hora',
       'asientos_json',
       'request_payload',
       'parsed_payload',
@@ -365,11 +377,114 @@ export default class HandleSeatLockAction {
       }
     }
 
-    if (typeof normalized.fecha_viaje === 'string') {
-      const v = normalized.fecha_viaje.trim()
-      normalized.fecha_viaje = v.length ? v : null
-    }
+    normalized.fecha_viaje = this.normalizeTravelDateTime(normalized.fecha_viaje)
+
+    const travelParts = this.extractTravelDateAndTime(normalized.fecha_viaje)
+    normalized.fecha_viaje_fecha = travelParts.fecha
+    normalized.fecha_viaje_hora = travelParts.hora
 
     return normalized
+  }
+
+  private static resolveTripAmount(input: Record<string, any>, payload: Record<string, any>): number | null {
+    const candidates = [
+      input?.monto_viaje,
+      input?.monto,
+      input?.tarifa,
+      input?.precio,
+      input?.importe,
+      payload?.monto_viaje,
+      payload?.monto,
+      payload?.tarifa,
+      payload?.precio,
+      payload?.importe,
+      payload?.logs?.monto_viaje,
+      payload?.logs?.monto,
+      payload?.logs?.tarifa,
+      payload?.logs?.precio,
+      payload?.logs?.importe,
+    ]
+
+    for (const candidate of candidates) {
+      const parsed = this.parseAmount(candidate)
+      if (parsed !== null) {
+        return parsed
+      }
+    }
+
+    return null
+  }
+
+  private static parseAmount(value: unknown): number | null {
+    if (typeof value === 'number') {
+      return Number.isFinite(value) ? value : null
+    }
+
+    if (typeof value !== 'string') {
+      return null
+    }
+
+    const normalized = value.replace(/[^0-9,.-]/g, '').trim()
+    if (!normalized) {
+      return null
+    }
+
+    const withDotDecimal = normalized.includes(',') && !normalized.includes('.')
+      ? normalized.replace(',', '.')
+      : normalized.replace(/,/g, '')
+
+    const parsed = Number(withDotDecimal)
+    return Number.isFinite(parsed) ? parsed : null
+  }
+
+  private static normalizeTravelDateTime(value: unknown): string | null {
+    if (value === null || value === undefined) return null
+
+    const raw = String(value).trim()
+    if (!raw) return null
+
+    const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw)
+    if (dateOnlyMatch) {
+      const [, year, month, day] = dateOnlyMatch
+      return `${year}-${month}-${day}T00:00:00.000Z`
+    }
+
+    const parsed = new Date(raw)
+    if (Number.isNaN(parsed.getTime())) {
+      return null
+    }
+
+    return parsed.toISOString()
+  }
+
+  private static extractTravelDateAndTime(value: unknown): { fecha: string | null; hora: string | null } {
+    if (typeof value !== 'string' || !value.trim()) {
+      return { fecha: null, hora: null }
+    }
+
+    const parsed = new Date(value)
+    if (Number.isNaN(parsed.getTime())) {
+      return { fecha: null, hora: null }
+    }
+
+    const dateFormatter = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'America/Asuncion',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    })
+
+    const timeFormatter = new Intl.DateTimeFormat('es-PY', {
+      timeZone: 'America/Asuncion',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    })
+
+    return {
+      fecha: dateFormatter.format(parsed),
+      hora: timeFormatter.format(parsed),
+    }
   }
 }

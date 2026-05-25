@@ -1,6 +1,6 @@
 import Logger from '@ioc:Adonis/Core/Logger'
 import Database from '@ioc:Adonis/Lucid/Database'
-import UserProfileTracker from './UserProfileTracker'
+import PassengerProfileTracker from './PassengerProfileTracker'
 
 type PassengerRecord = {
   document_number: string | null
@@ -31,13 +31,13 @@ export default class TrackingPassengersTracker {
       }
 
       for (const passenger of passengers) {
-        await UserProfileTracker.upsertFromPayload(passenger, {
+        await PassengerProfileTracker.upsertFromPayload(passenger, {
           source: 'whatsapp_flow',
           fallbackDocumentNumber: passenger.document_number,
           fallbackPhoneNumber: passenger.phone_number,
         })
 
-        const userId = await this.resolveUserId(passenger.document_number)
+        const passengerId = await this.resolvePassengerId(passenger.document_number)
 
         const now = new Date()
         const existing = await Database.from('whatsapp_tracking_passengers')
@@ -47,7 +47,7 @@ export default class TrackingPassengersTracker {
           .first()
 
         const persistData = {
-          user_id: userId,
+          passenger_id: passengerId,
           phone_number: passenger.phone_number,
           first_name: passenger.first_name,
           last_name: passenger.last_name,
@@ -130,17 +130,17 @@ export default class TrackingPassengersTracker {
     return null
   }
 
-  private static async resolveUserId(documentNumber: string | null): Promise<number | null> {
+  private static async resolvePassengerId(documentNumber: string | null): Promise<number | null> {
     if (!documentNumber) {
       return null
     }
 
-    const user = await Database.from('whatsapp_users').where('document_number', documentNumber).first()
-    if (!user?.id) {
+    const passenger = await Database.from('whatsapp_passengers').where('document_number', documentNumber).first()
+    if (!passenger?.id) {
       return null
     }
 
-    return Number(user.id)
+    return Number(passenger.id)
   }
 
   private static extractPassengers(payload: any): PassengerRecord[] {

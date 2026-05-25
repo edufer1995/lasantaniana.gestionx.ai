@@ -8,7 +8,6 @@ export default function registerApiFlow() {
     Route.post('/flow/passengers', 'whatsapp/flow/FlowController.handlePassengers')
     Route.get('/flow/lock-seats/tracks', 'whatsapp/flow/FlowController.listSeatLockTracks')
     Route.get('/flow/lock-seats/tracks/by-document', 'whatsapp/flow/FlowController.getSeatLockTracksByDocument')
-    Route.get('/flow/users/travel-summary', 'whatsapp/flow/FlowController.getUserTravelSummary')
     Route.get('/flow/lock-seats/tracks/:id', 'whatsapp/flow/FlowController.getSeatLockTrack').where('id', /^[0-9]+$/)
     Route.get('/flow/interactions', 'whatsapp/flow/FlowController.listInteractionTracks')
     Route.get('/flow/interactions/:id', 'whatsapp/flow/FlowController.getInteractionTrack')

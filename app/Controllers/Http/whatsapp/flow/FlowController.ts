@@ -7,11 +7,11 @@ import HandleSeatLockAction from './actions/HandleSeatLockAction'
 import ListSeatLockTracksAction from './actions/ListSeatLockTracksAction'
 import GetSeatLockTrackAction from './actions/GetSeatLockTrackAction'
 import GetSeatLockTracksByDocumentAction from './actions/GetSeatLockTracksByDocumentAction'
-import GetUserTravelSummaryAction from './actions/GetUserTravelSummaryAction'
+import GetPassengerTravelSummaryAction from './actions/GetPassengerTravelSummaryAction'
 import ListInteractionTracksAction from './actions/ListInteractionTracksAction'
 import GetInteractionTrackAction from './actions/GetInteractionTrackAction'
 import InteractionTracker from 'App/Services/whatsapp/flow/InteractionTracker'
-import UserProfileTracker from 'App/Services/whatsapp/flow/UserProfileTracker'
+import PassengerProfileTracker from 'App/Services/whatsapp/flow/PassengerProfileTracker'
 import TrackingPassengersTracker from 'App/Services/whatsapp/flow/TrackingPassengersTracker'
 
 /**
@@ -49,7 +49,7 @@ export default class FlowController {
 		const passengers = request.all()
 		const flowToken = String(passengers.flow_token || '').trim() || null
 		const phone = InteractionTracker.pickPhone(passengers)
-		await UserProfileTracker.upsertFromPayload(passengers, {
+		await PassengerProfileTracker.upsertFromPayload(passengers, {
 			source: 'whatsapp_flow',
 			fallbackPhoneNumber: phone,
 		})
@@ -78,7 +78,7 @@ export default class FlowController {
 
 	/**
 	 * Procesa mensajes completos de Flow desde Jelou/WhatsApp
-	 * Se ejecuta cuando el usuario termina el Flow
+	 * Se ejecuta cuando el pasajero termina el Flow
 	 */
 	public async handleFlowCompletion(ctx: HttpContextContract) {
 		return HandleFlowCompletionAction.execute(ctx)
@@ -106,17 +106,17 @@ export default class FlowController {
 	}
 
 	/**
-	 * Consulta tracking por usuario_documento (document_number)
+	 * Consulta tracking por pasajero_documento (document_number)
 	 */
 	public async getSeatLockTracksByDocument(ctx: HttpContextContract) {
 		return GetSeatLockTracksByDocumentAction.execute(ctx)
 	}
 
 	/**
-	 * Consulta datos del usuario y su ultimo/proximo viaje por documento
+	 * Consulta datos del pasajero y su ultimo/proximo viaje por documento
 	 */
-	public async getUserTravelSummary(ctx: HttpContextContract) {
-		return GetUserTravelSummaryAction.execute(ctx)
+	public async getPassengerTravelSummary(ctx: HttpContextContract) {
+		return GetPassengerTravelSummaryAction.execute(ctx)
 	}
 
 	/**
