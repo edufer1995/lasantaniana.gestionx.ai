@@ -8,6 +8,7 @@ import ListSeatLockTracksAction from './actions/ListSeatLockTracksAction'
 import GetSeatLockTrackAction from './actions/GetSeatLockTrackAction'
 import GetSeatLockTracksByDocumentAction from './actions/GetSeatLockTracksByDocumentAction'
 import GetPassengerTravelSummaryAction from './actions/GetPassengerTravelSummaryAction'
+import CancelPassengerTripAction from './actions/CancelPassengerTripAction'
 import ListInteractionTracksAction from './actions/ListInteractionTracksAction'
 import GetInteractionTrackAction from './actions/GetInteractionTrackAction'
 import InteractionTracker from 'App/Services/whatsapp/flow/InteractionTracker'
@@ -117,6 +118,13 @@ export default class FlowController {
 	 */
 	public async getPassengerTravelSummary(ctx: HttpContextContract) {
 		return GetPassengerTravelSummaryAction.execute(ctx)
+	}
+
+	/**
+	 * Cancela un viaje de pasajero desde API Jelou
+	 */
+	public async cancelPassengerTrip(ctx: HttpContextContract) {
+		return CancelPassengerTripAction.execute(ctx)
 	}
 
 	/**
